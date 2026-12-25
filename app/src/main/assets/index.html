@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#05050d"><title>Fractal Test</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><div class="brand"><span class="orb"></span><div><b>FRACTAL TEST</b><small>MATHEMATICAL WORLDS / 001</small></div></div><button id="surprise" class="quiet">✦ Surprise</button></header>
+<main>
+<section class="visual">
+ <canvas id="view"></canvas>
+ <div class="hud"><span id="patternName">MANDELBROT</span><span id="fps">LIVE ENGINE</span></div>
+ <div class="hint">DRAG TO EXPLORE · PINCH TO ZOOM</div>
+</section>
+<div class="transport"><button id="play" class="primary">Ⅱ  PAUSE</button><button id="drift">AUTO DRIFT · OFF</button><button id="reset">RESET VIEW</button><button id="focus">FOCUS</button></div>
+<section class="section"><div class="sectionHead"><b>01 / PATTERN FAMILY</b><span>Choose a mathematical structure</span></div>
+<div class="patterns" id="patterns">
+<button class="selected" data-kind="mandelbrot">Mandelbrot</button><button data-kind="julia">Julia set</button><button data-kind="burning">Burning ship</button><button data-kind="tricorn">Tricorn</button><button data-kind="phoenix">Phoenix</button><button data-kind="orbit">Orbit field</button>
+</div></section>
+<section class="section"><div class="sectionHead"><b>02 / COLOR UNIVERSE</b><span>Palette and tonal character</span></div><div class="palettes" id="palettes">
+<button class="selected" data-palette="aurora"><i style="--sw:linear-gradient(90deg,#081d36,#00d5bb,#b6ffcf)"></i>Aurora</button>
+<button data-palette="cosmic"><i style="--sw:linear-gradient(90deg,#09051e,#6624b5,#ff67c4)"></i>Cosmic</button>
+<button data-palette="ember"><i style="--sw:linear-gradient(90deg,#160b17,#a52a35,#ffd36b)"></i>Ember</button>
+<button data-palette="ocean"><i style="--sw:linear-gradient(90deg,#06152c,#087bb4,#b0ffff)"></i>Abyss</button>
+<button data-palette="acid"><i style="--sw:linear-gradient(90deg,#07180d,#8bea26,#f4ff87)"></i>Acid</button>
+<button data-palette="mono"><i style="--sw:linear-gradient(90deg,#000,#888,#fff)"></i>Mono</button>
+<button data-palette="candy"><i style="--sw:linear-gradient(90deg,#27104d,#ff5fa2,#68edff)"></i>Dream</button>
+<button data-palette="fire"><i style="--sw:linear-gradient(90deg,#160500,#ff4c00,#fff3a0)"></i>Solar</button>
+</div></section>
+<section class="section"><div class="sectionHead"><b>03 / STRUCTURE & DETAIL</b><span>Shape, edge, and intricacy</span></div>
+<div class="control"><label for="iterations">Iteration depth</label><output id="iterationsOut">90</output><input id="iterations" type="range" min="24" max="220" step="4" value="90"></div>
+<div class="control"><label for="zoom">Magnification</label><output id="zoomOut">1.0×</output><input id="zoom" type="range" min="0" max="100" value="0"></div>
+<div class="control"><label for="frequency">Color frequency</label><output id="frequencyOut">1.4</output><input id="frequency" type="range" min=".3" max="5" step=".1" value="1.4"></div>
+<div class="control"><label for="contour">Contour intricacy</label><output id="contourOut">0.35</output><input id="contour" type="range" min="0" max="1" step=".01" value=".35"></div>
+<div class="control"><label for="glow">Glow / softness</label><output id="glowOut">0.20</output><input id="glow" type="range" min="0" max="1" step=".01" value=".2"></div>
+<div class="control"><label for="symmetry">Radial symmetry</label><output id="symmetryOut">Off</output><input id="symmetry" type="range" min="0" max="8" step="1" value="0"></div>
+</section>
+<section class="section"><div class="sectionHead"><b>04 / MOTION & MUTATION</b><span>Let the pattern evolve</span></div>
+<div class="control"><label for="speed">Evolution speed</label><output id="speedOut">0.25</output><input id="speed" type="range" min="0" max="1.5" step=".05" value=".25"></div>
+<div class="control"><label for="mutation">Julia mutation</label><output id="mutationOut">0.30</output><input id="mutation" type="range" min="0" max="1" step=".01" value=".3"></div>
+<div class="control"><label for="warp">Warp / distortion</label><output id="warpOut">0.00</output><input id="warp" type="range" min="0" max="1" step=".01" value="0"></div>
+<div class="note">Tip: try Julia + high mutation + symmetry, then slowly raise warp. For crisp geometry, lower glow and raise iteration depth.</div>
+</section>
+<footer>FRACTAL TEST · EXPERIMENTAL VISUAL ENGINE · OFFLINE</footer>
+</main>
+<script src="fractal.js"></script>
+</body></html>

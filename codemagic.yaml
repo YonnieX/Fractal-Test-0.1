@@ -1,0 +1,16 @@
+workflows:
+  fractal-test-android:
+    name: Fractal Test Android APK
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    environment:
+      vars:
+        PACKAGE_NAME: "com.fractaltest.app"
+      java: 17
+    scripts:
+      - name: Build debug APK for personal testing
+        script: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug
+    artifacts:
+      - app/build/outputs/apk/debug/*.apk
